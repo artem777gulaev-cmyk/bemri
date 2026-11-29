@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#04060d" />
-  <title>BEMRI CORE v2.5 — Пиксельный ИИ-компаньон (Windows & Android) | ARTEM BM</title>
+  <title>BEMRI CORE v2.5 (Windows) & Android Beta 1.0 | ARTEM BM</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <link rel="icon" href="favicon.png" type="image/png" sizes="120x120" />
   <link rel="apple-touch-icon" href="favicon.png" />
   <meta property="og:title" content="BEMRI CORE v2.5 — Пиксельный ИИ-компаньон | ARTEM BM" />
-  <meta property="og:description" content="Автономный пиксельный ИИ-компаньон Бемри с собственным синтезатором голоса, 30+ функциями мозга, играми и живыми анимациями для Windows и Android." />
+  <meta property="og:description" content="Полная версия Бемри v2.5 для Windows и ранняя мобильная сборка Android Beta 1.0 (.APK) с сенсорным OLED-экраном." />
   <meta property="og:image" content="favicon.png" />
   <style>
     :root {
@@ -259,7 +259,7 @@
 <div id="intro-overlay">
   <div class="intro-card">
     <canvas id="intro-oled" width="64" height="32"></canvas>
-    <div class="intro-bubble" id="intro-speech">Привет! Я Бемри v2.5! Теперь я доступен и на Windows, и на Android (.APK)! Впустишь меня?</div>
+    <div class="intro-bubble" id="intro-speech">Привет! Я Бемри v2.5! Полная версия доступна на Windows, а для телефона вышла ранняя мобильная Beta 1.0 (.APK)! Впустишь меня?</div>
     <button class="btn btn-mint" id="agree-btn" style="width: 100%; font-size: 1.05rem; padding: 14px;">
       Согласен
     </button>
@@ -280,17 +280,17 @@
 
   <section class="hero">
     <div>
-      <div class="badge"><span class="pulse-dot"></span> BEMRI CORE v2.5 • WINDOWS & ANDROID</div>
-      <h1>Пиксельный ИИ-компаньон Бемри теперь на ПК и на телефоне!</h1>
+      <div class="badge"><span class="pulse-dot"></span> WINDOWS v2.5 (ПОЛНАЯ) • ANDROID BETA 1.0</div>
+      <h1>Пиксельный ИИ-компаньон Бемри для ПК и смартфона!</h1>
       <p class="lead">
-        В версии <b>2.5</b> Бемри получил собственный синтезатор голоса на C++, 30+ умных функций, поиск знаний в интернете, фирменную иконку и полноценную версию для <b>Android (.APK)</b>!
+        Скачай полную версию <b>BEMRI CORE v2.5</b> для Windows со всеми 30+ функциями, психикой и синтезатором речи, или протестируй первую мобильную сборку <b>Android Beta 1.0 (.APK)</b>!
       </p>
       <div class="hero-btns">
         <a href="Bemri%202.5.zip" download="Bemri 2.5.zip" class="btn btn-primary" id="dl-win-btn">
-          Скачать для Windows (.ZIP)
+          Скачать для Windows v2.5 (.ZIP)
         </a>
-        <a href="Bemri%202.5.apk" download="Bemri 2.5.apk" class="btn btn-mint" id="dl-apk-btn">
-          Скачать для Android (.APK)
+        <a href="Bemri%20Beta%201.0.apk" download="Bemri Beta 1.0.apk" class="btn btn-mint" id="dl-apk-btn">
+          Скачать для Android Beta 1.0 (.APK)
         </a>
       </div>
       <div class="stats-bar">
@@ -298,7 +298,7 @@
         <div class="stat-pill">Скачиваний Бемри: <strong id="dl-count">...</strong></div>
       </div>
       <div class="defender-note">
-        Примечание: на Windows при первом запуске нажмите «Подробнее -> Выполнить в любом случае». На Android разрешите установку из браузера («Всё равно установить»).
+        Примечание: на Windows при первом запуске нажмите «Подробнее -> Выполнить в любом случае». Версия для Android (Beta 1.0) — ранняя тестовая сборка с базовыми функциями (психика и полный мозг появятся в следующих обновлениях!).
       </div>
     </div>
 
@@ -341,8 +341,8 @@
       <p>Сыграй с Бемри в «Камень, ножницы, бумага» (показывает жест рукой на OLED!), «Угадай число от 1 до 10», «Орёл или решка» или спроси «Магический шар».</p>
     </div>
     <div class="card">
-      <h3>6. Уже доступно на Android (.APK)!</h3>
-      <p>Ультра-лёгкое приложение для смартфонов на Android с сенсорным OLED-экраном 96×48, голосом и всеми функциями мозга — скачивай прямо с сайта!</p>
+      <h3>6. Android Beta 1.0 (Ранняя версия)</h3>
+      <p>Первая тестовая версия для смартфонов (.APK): базовое общение, OLED-экран, жесты пальцем и голос. Модуль психики, память новых слов и все 30+ функций ПК ещё в разработке!</p>
     </div>
   </div>
 
@@ -360,14 +360,14 @@
       <span class="tag">РАЗРАБОТЧИК В MAX</span>
       <h3 style="margin-bottom: 8px; color: #fff;">Напиши ARTEM BM в MAX</h3>
       <p style="color: var(--muted); font-size: 0.93rem; line-height: 1.55; margin-bottom: 14px;">
-        Нашёл баг, хочешь предложить новую анимацию или приобрести исходный код? Пиши автору в мессенджер MAX!
+        Нашёл баг в бета-версии, хочешь предложить новую анимацию или приобрести исходный код? Пиши автору в мессенджер MAX!
       </p>
       <button class="btn btn-primary" id="copy-max-btn">Скопировать ник: ARTEM BM</button>
     </div>
   </div>
 
   <footer>
-    <div>© 2026 <b>BEMRI CORE v2.5</b> • Разработчик: <b>ARTEM BM</b></div>
+    <div>© 2026 <b>BEMRI CORE v2.5</b> & <b>Android Beta 1.0</b> • Разработчик: <b>ARTEM BM</b></div>
     <div>Клан: <b>(BM)</b> • Windows & Android</div>
   </footer>
 </div>
@@ -494,7 +494,7 @@
   drawBemriMini(introCtx, 64, 32, 0, 'hype');
   const introTimer = setInterval(() => { introTick++; drawBemriMini(introCtx, 64, 32, introTick, 'hype'); }, 45);
 
-  const introMsg = "Привет! Я Бемри v2.5! Теперь я доступен и на Windows, и на Android (.APK)! Впустишь меня?";
+  const introMsg = "Привет! Я Бемри v2.5! Полная версия доступна на Windows, а для телефона вышла ранняя мобильная Beta 1.0 (.APK)! Впустишь меня?";
   const introEl = document.getElementById('intro-speech');
   let iPos = 0;
   introEl.textContent = '';
@@ -509,12 +509,12 @@
     startBackgroundMusic();
     document.getElementById('intro-overlay').classList.add('closed');
     clearInterval(introTimer);
-    setTimeout(() => bemriSay("Ура! Скачивай меня на Windows или на Android прямо здесь!"), 450);
+    setTimeout(() => bemriSay("Ура! Качай полную версию для Windows или тестируй Android Beta 1.0!"), 450);
   });
 
   const bemriPhrases = [
-    "Привет! В версии 2.5 у меня появился собственный синтезатор речи на C++!",
-    "Теперь меня можно установить даже на телефон — жми кнопку Android (.APK)!",
+    "Полная версия v2.5 с психикой, памятью и синтезатором C++ уже доступна на Windows!",
+    "Для смартфона вышла ранняя Android Beta 1.0 (.APK) — скоро добавим туда все функции с ПК!",
     "Вступай в наш клан (BM) — там собираются самые крутые ребята!",
     "Я умею решать примеры, корни, проценты и искать знания в интернете!",
     "Погладь меня по макушке — я замурлычу от счастья!",
