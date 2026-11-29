@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#04060d" />
-  <title>BEMRI CORE v2.5 — Пиксельный ИИ-компаньон на C++ | ARTEM BM</title>
+  <title>BEMRI CORE v2.5 — Пиксельный ИИ-компаньон (Windows & Android) | ARTEM BM</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="icon" href="favicon.png" type="image/png" sizes="120x120" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <meta property="og:title" content="BEMRI CORE v2.5 — Пиксельный ИИ-компаньон | ARTEM BM" />
+  <meta property="og:description" content="Автономный пиксельный ИИ-компаньон Бемри с собственным синтезатором голоса, 30+ функциями мозга, играми и живыми анимациями для Windows и Android." />
+  <meta property="og:image" content="favicon.png" />
   <style>
     :root {
       --bg: #04060d;
@@ -112,7 +118,7 @@
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 20px; border-radius: 14px; font-weight: 700; font-size: 0.95rem;
+      padding: 13px 20px; border-radius: 14px; font-weight: 700; font-size: 0.95rem;
       text-decoration: none; cursor: pointer; border: none;
       transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
     }
@@ -253,7 +259,7 @@
 <div id="intro-overlay">
   <div class="intro-card">
     <canvas id="intro-oled" width="64" height="32"></canvas>
-    <div class="intro-bubble" id="intro-speech">Привет! Я Бемри v2.5! У меня теперь свой C++ голос, 30+ умных функций и фоновая музыка. Впустишь меня?</div>
+    <div class="intro-bubble" id="intro-speech">Привет! Я Бемри v2.5! Теперь я доступен и на Windows, и на Android (.APK)! Впустишь меня?</div>
     <button class="btn btn-mint" id="agree-btn" style="width: 100%; font-size: 1.05rem; padding: 14px;">
       Согласен
     </button>
@@ -274,23 +280,25 @@
 
   <section class="hero">
     <div>
-      <div class="badge"><span class="pulse-dot"></span> ОБНОВЛЕНИЕ BEMRI CORE v2.5 • C++ / WIN32</div>
-      <h1>Пиксельный ИИ-компаньон Бемри теперь ещё умнее и живее!</h1>
+      <div class="badge"><span class="pulse-dot"></span> BEMRI CORE v2.5 • WINDOWS & ANDROID</div>
+      <h1>Пиксельный ИИ-компаньон Бемри теперь на ПК и на телефоне!</h1>
       <p class="lead">
-        В версии <b>2.5</b> Бемри получил собственный синтезатор голоса на C++, 30+ новых функций мозга, поиск знаний в интернете, понимание слов с опечатками и десятки новых милых анимаций!
+        В версии <b>2.5</b> Бемри получил собственный синтезатор голоса на C++, 30+ умных функций, поиск знаний в интернете, фирменную иконку и полноценную версию для <b>Android (.APK)</b>!
       </p>
       <div class="hero-btns">
-        <a href="Bemri%202.5.zip" download="Bemri 2.0.zip" class="btn btn-primary" id="dl-btn">
-          Скачать Бемри для Windows (.ZIP)
+        <a href="Bemri%202.5.zip" download="Bemri 2.5.zip" class="btn btn-primary" id="dl-win-btn">
+          Скачать для Windows (.ZIP)
         </a>
-        <a href="#community" class="btn btn-mint">Вступить в клан (BM)</a>
+        <a href="Bemri%202.5.apk" download="Bemri 2.5.apk" class="btn btn-mint" id="dl-apk-btn">
+          Скачать для Android (.APK)
+        </a>
       </div>
       <div class="stats-bar">
         <div class="stat-pill">Просмотров сайта: <strong id="view-count">...</strong></div>
         <div class="stat-pill">Скачиваний Бемри: <strong id="dl-count">...</strong></div>
       </div>
       <div class="defender-note">
-        Примечание: так как BEMRI CORE — инди-проект на C++ без платной цифровой подписи, браузер или Windows Defender могут показать стандартное окно SmartScreen. Нажмите «Сохранить» или «Подробнее -> Выполнить в любом случае».
+        Примечание: на Windows при первом запуске нажмите «Подробнее -> Выполнить в любом случае». На Android разрешите установку из браузера («Всё равно установить»).
       </div>
     </div>
 
@@ -326,15 +334,15 @@
     </div>
     <div class="card">
       <h3>4. Живые касания и анимации</h3>
-      <p>Погладь курсором по макушке — замурлычет; пощекочи щёчки — засмеётся; сделай двойной клик — даст пять! А когда грустит — прижимается к стеклу и стучит ладошкой.</p>
+      <p>Погладь по макушке — замурлычет; пощекочи щёчки — засмеётся; сделай двойной клик или тап — даст пять! А когда грустит — прижимается к стеклу и стучит ладошкой.</p>
     </div>
     <div class="card">
       <h3>5. Мини-игры прямо в чате</h3>
       <p>Сыграй с Бемри в «Камень, ножницы, бумага» (показывает жест рукой на OLED!), «Угадай число от 1 до 10», «Орёл или решка» или спроси «Магический шар».</p>
     </div>
     <div class="card">
-      <h3>6. Знакомство и порт на Android</h3>
-      <p>Отдельное стартовое окно знакомства перед запуском, плавный анимированный чат без мерцания, а совсем скоро выйдет мобильная версия для Android (<b>.APK</b>)!</p>
+      <h3>6. Уже доступно на Android (.APK)!</h3>
+      <p>Ультра-лёгкое приложение для смартфонов на Android с сенсорным OLED-экраном 96×48, голосом и всеми функциями мозга — скачивай прямо с сайта!</p>
     </div>
   </div>
 
@@ -352,7 +360,7 @@
       <span class="tag">РАЗРАБОТЧИК В MAX</span>
       <h3 style="margin-bottom: 8px; color: #fff;">Напиши ARTEM BM в MAX</h3>
       <p style="color: var(--muted); font-size: 0.93rem; line-height: 1.55; margin-bottom: 14px;">
-        Нашёл баг, хочешь предложить новую анимацию или ждёшь выход версии на телефон? Пиши автору в мессенджер MAX!
+        Нашёл баг, хочешь предложить новую анимацию или приобрести исходный код? Пиши автору в мессенджер MAX!
       </p>
       <button class="btn btn-primary" id="copy-max-btn">Скопировать ник: ARTEM BM</button>
     </div>
@@ -360,7 +368,7 @@
 
   <footer>
     <div>© 2026 <b>BEMRI CORE v2.5</b> • Разработчик: <b>ARTEM BM</b></div>
-    <div>Клан: <b>(BM)</b> • Автономный C++ ИИ</div>
+    <div>Клан: <b>(BM)</b> • Windows & Android</div>
   </footer>
 </div>
 
@@ -486,7 +494,7 @@
   drawBemriMini(introCtx, 64, 32, 0, 'hype');
   const introTimer = setInterval(() => { introTick++; drawBemriMini(introCtx, 64, 32, introTick, 'hype'); }, 45);
 
-  const introMsg = "Привет! Я Бемри v2.5! У меня теперь свой C++ голос, 30+ умных функций и фоновая музыка. Впустишь меня?";
+  const introMsg = "Привет! Я Бемри v2.5! Теперь я доступен и на Windows, и на Android (.APK)! Впустишь меня?";
   const introEl = document.getElementById('intro-speech');
   let iPos = 0;
   introEl.textContent = '';
@@ -501,16 +509,16 @@
     startBackgroundMusic();
     document.getElementById('intro-overlay').classList.add('closed');
     clearInterval(introTimer);
-    setTimeout(() => bemriSay("Ура! Добро пожаловать на обновлённый сайт Бемри v2.5!"), 450);
+    setTimeout(() => bemriSay("Ура! Скачивай меня на Windows или на Android прямо здесь!"), 450);
   });
 
   const bemriPhrases = [
     "Привет! В версии 2.5 у меня появился собственный синтезатор речи на C++!",
+    "Теперь меня можно установить даже на телефон — жми кнопку Android (.APK)!",
     "Вступай в наш клан (BM) — там собираются самые крутые ребята!",
     "Я умею решать примеры, корни, проценты и искать знания в интернете!",
-    "Погладь меня по макушке в программе на ПК — я замурлычу от счастья!",
-    "Если напишешь мне «пока» один раз — я прижмусь к экрану и постучу ладошкой!",
-    "Скоро выйдет версия для Android (.APK)! Напиши ARTEM BM в MAX!"
+    "Погладь меня по макушке — я замурлычу от счастья!",
+    "Если напишешь мне «пока» один раз — я прижмусь к экрану и постучу ладошкой!"
   ];
   let lastPhraseIdx = -1, typeTimer = null, speakMouthTimer = 0;
 
@@ -588,13 +596,14 @@
   animMainOled();
 
   const NS = 'artem777gulaev_bemri_v2';
-  const dlBtn = document.getElementById('dl-btn');
-  dlBtn.addEventListener('click', () => {
+  function trackDownload() {
     initAudio(); playClickSound();
     fetch('https://counterapi.dev' + NS + '/downloads/up').then(r => r.json()).then(d => {
       if (d && d.count) document.getElementById('dl-count').textContent = d.count;
     }).catch(() => {});
-  });
+  }
+  document.getElementById('dl-win-btn').addEventListener('click', trackDownload);
+  document.getElementById('dl-apk-btn').addEventListener('click', trackDownload);
 
   fetch('https://counterapi.dev' + NS + '/views/up').then(r => r.json()).then(d => {
     document.getElementById('view-count').textContent = (d && d.count) ? d.count : 1;
