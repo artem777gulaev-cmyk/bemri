@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#04060d" />
-  <title>BEMRI CORE v2.5 (Windows) & Android Beta 1.0 | ARTEM BM</title>
+  <title>BEMRI CORE — Пиксельный ИИ-компаньон (Windows v2.5 & Android v2.0) | ARTEM BM</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <link rel="icon" href="favicon.png" type="image/png" sizes="120x120" />
   <link rel="apple-touch-icon" href="favicon.png" />
-  <meta property="og:title" content="BEMRI CORE v2.5 — Пиксельный ИИ-компаньон | ARTEM BM" />
-  <meta property="og:description" content="Полная версия Бемри v2.5 для Windows и ранняя мобильная сборка Android Beta 1.0 (.APK) с сенсорным OLED-экраном." />
+  <meta property="og:title" content="BEMRI CORE — Пиксельный ИИ-компаньон для Windows и Android | ARTEM BM" />
+  <meta property="og:description" content="Скачай Бемри на ПК (v2.5) или на любой Android-смартфон (v2.0 с авто-графикой, психикой, повтором фраз и голосом)." />
   <meta property="og:image" content="favicon.png" />
   <style>
     :root {
       --bg: #04060d;
-      --card: rgba(12, 18, 34, 0.78);
+      --card: rgba(12, 19, 36, 0.82);
       --border: rgba(0, 210, 255, 0.28);
       --cyan: #00d2ff;
       --mint: #28f582;
@@ -24,6 +24,7 @@
       --muted: #93a8cc;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     html, body {
       background-color: #04060d;
       color: var(--text);
@@ -35,8 +36,8 @@
     .aurora {
       position: fixed;
       border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.32;
+      filter: blur(115px);
+      opacity: 0.3;
       z-index: 0;
       pointer-events: none;
       animation: floatAura 14s ease-in-out infinite alternate;
@@ -58,7 +59,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      transition: opacity 0.55s ease, visibility 0.55s;
+      transition: opacity 0.5s ease, visibility 0.5s;
     }
     #intro-overlay.closed { opacity: 0; visibility: hidden; pointer-events: none; }
     .intro-card {
@@ -98,36 +99,37 @@
     }
 
     #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-    .wrap { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 22px 18px 80px; }
+    .wrap { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 20px 16px 80px; }
 
     header {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      padding: 14px 20px; border-radius: 18px;
-      background: var(--card); backdrop-filter: blur(14px);
+      position: sticky; top: 12px; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 12px 18px; border-radius: 18px;
+      background: rgba(10, 16, 32, 0.88); backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      margin-bottom: 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      margin-bottom: 26px;
     }
     .logo {
-      font-family: 'Consolas', monospace; font-weight: 800; font-size: 1.2rem;
+      font-family: 'Consolas', monospace; font-weight: 800; font-size: 1.18rem;
       background: linear-gradient(90deg, #00d2ff, #28f582);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       letter-spacing: 1px;
     }
-    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .nav-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 13px 20px; border-radius: 14px; font-weight: 700; font-size: 0.95rem;
       text-decoration: none; cursor: pointer; border: none;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
     .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
     .btn:active { transform: scale(0.97); }
     .btn-primary {
       background: linear-gradient(135deg, #00d2ff, #3b82f6, #8b5cf6);
       color: #ffffff;
-      box-shadow: 0 6px 26px rgba(0, 210, 255, 0.38);
+      box-shadow: 0 6px 26px rgba(0, 210, 255, 0.36);
     }
     .btn-mint {
       background: linear-gradient(135deg, #28f582, #10b981);
@@ -141,7 +143,7 @@
       backdrop-filter: blur(8px);
     }
 
-    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; margin-bottom: 38px; }
+    .hero { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 26px; align-items: center; margin-bottom: 36px; }
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
@@ -154,30 +156,46 @@
     }
     @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
     h1 {
-      font-size: 2.5rem; line-height: 1.14; margin-bottom: 14px; font-weight: 800;
+      font-size: 2.42rem; line-height: 1.15; margin-bottom: 14px; font-weight: 800;
       background: linear-gradient(135deg, #ffffff 30%, #7dd3fc 70%, #6ee7b7 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .lead { color: var(--muted); font-size: 1.04rem; line-height: 1.6; margin-bottom: 22px; }
-    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .lead { color: var(--muted); font-size: 1.03rem; line-height: 1.6; margin-bottom: 20px; }
 
-    .stats-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-    .stat-pill {
-      padding: 9px 14px; border-radius: 12px;
-      background: rgba(12, 20, 38, 0.8); border: 1px solid rgba(0, 210, 255, 0.28);
-      font-family: 'Consolas', monospace; font-size: 0.88rem;
+    .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .dl-card {
+      background: rgba(10, 17, 34, 0.88);
+      border: 1px solid rgba(0, 210, 255, 0.35);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .stat-pill strong { color: var(--mint); font-size: 1rem; }
+    .dl-card.android { border-color: rgba(40, 245, 130, 0.45); }
+    .dl-title { font-weight: 800; font-size: 1.05rem; color: #fff; display: flex; align-items: center; justify-content: space-between; }
+    .dl-tag { font-family: 'Consolas', monospace; font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; background: rgba(0, 210, 255, 0.16); color: var(--cyan); }
+    .dl-card.android .dl-tag { background: rgba(40, 245, 130, 0.16); color: var(--mint); }
+    .dl-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.45; }
+
+    .stats-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .stat-pill {
+      padding: 8px 14px; border-radius: 12px;
+      background: rgba(12, 20, 38, 0.82); border: 1px solid rgba(0, 210, 255, 0.28);
+      font-family: 'Consolas', monospace; font-size: 0.86rem;
+    }
+    .stat-pill strong { color: var(--mint); font-size: 0.98rem; }
 
     .defender-note {
-      margin-top: 14px; padding: 11px 14px; border-radius: 12px;
+      margin-top: 12px; padding: 11px 14px; border-radius: 12px;
       background: rgba(255, 174, 0, 0.08); border: 1px solid rgba(255, 174, 0, 0.35);
-      color: #fde68a; font-family: 'Consolas', monospace; font-size: 0.8rem; line-height: 1.48;
+      color: #fde68a; font-family: 'Consolas', monospace; font-size: 0.79rem; line-height: 1.46;
     }
 
     .oled-box {
-      background: linear-gradient(165deg, rgba(16, 25, 46, 0.85), rgba(8, 12, 24, 0.92));
-      border: 1px solid rgba(0, 210, 255, 0.4);
+      background: linear-gradient(165deg, rgba(16, 25, 46, 0.88), rgba(8, 12, 24, 0.94));
+      border: 1px solid rgba(0, 210, 255, 0.42);
       border-radius: 24px; padding: 20px;
       box-shadow: 0 12px 45px rgba(0, 210, 255, 0.18), inset 0 0 20px rgba(0, 210, 255, 0.06);
       text-align: center;
@@ -193,15 +211,28 @@
       margin-top: 14px; padding: 13px 15px; border-radius: 14px;
       background: rgba(0, 210, 255, 0.09); border: 1px solid rgba(0, 210, 255, 0.28);
       font-family: 'Consolas', monospace; font-size: 0.91rem; color: #e0f8ff;
-      min-height: 62px; display: flex; align-items: center; justify-content: center; line-height: 1.45;
+      min-height: 64px; display: flex; align-items: center; justify-content: center; line-height: 1.45;
     }
 
-    h2 { font-size: 1.65rem; margin: 36px 0 18px; display: flex; align-items: center; gap: 12px; color: #fff; }
+    h2 { font-size: 1.6rem; margin: 36px 0 16px; display: flex; align-items: center; gap: 12px; color: #fff; }
     h2::before {
       content: ''; width: 6px; height: 24px; border-radius: 4px;
       background: linear-gradient(180deg, var(--cyan), var(--mint));
       box-shadow: 0 0 12px var(--cyan);
     }
+
+    .cmd-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+      margin-bottom: 28px; backdrop-filter: blur(12px);
+    }
+    .cmd-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .cmd-chip {
+      padding: 9px 14px; border-radius: 12px;
+      background: rgba(0, 210, 255, 0.1); border: 1px solid rgba(0, 210, 255, 0.35);
+      color: #dff8ff; font-family: 'Consolas', monospace; font-size: 0.86rem;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .cmd-chip:hover { background: rgba(40, 245, 130, 0.2); border-color: var(--mint); color: #fff; transform: translateY(-2px); }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .card {
@@ -210,12 +241,12 @@
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--mint);
       box-shadow: 0 12px 32px rgba(40, 245, 130, 0.14);
     }
-    .card h3 { color: var(--cyan); margin-bottom: 9px; font-size: 1.08rem; }
-    .card p { color: var(--muted); font-size: 0.93rem; line-height: 1.55; }
+    .card h3 { color: var(--cyan); margin-bottom: 8px; font-size: 1.06rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
 
     .sticker-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
     .sticker-card {
@@ -243,11 +274,12 @@
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 0.88rem;
     }
 
-    @media (max-width: 840px) {
-      .hero, .grid-3, .community-box { grid-template-columns: 1fr; }
+    @media (max-width: 860px) {
+      .hero, .dl-grid, .grid-3, .community-box { grid-template-columns: 1fr; }
       .sticker-row { grid-template-columns: repeat(2, 1fr); }
-      h1 { font-size: 1.85rem; }
-      .hero-btns .btn { width: 100%; }
+      h1 { font-size: 1.82rem; }
+      .btn { width: 100%; }
+      .nav-actions .btn { width: auto; }
     }
   </style>
 </head>
@@ -259,9 +291,9 @@
 <div id="intro-overlay">
   <div class="intro-card">
     <canvas id="intro-oled" width="64" height="32"></canvas>
-    <div class="intro-bubble" id="intro-speech">Привет! Я Бемри v2.5! Полная версия доступна на Windows, а для телефона вышла ранняя мобильная Beta 1.0 (.APK)! Впустишь меня?</div>
+    <div class="intro-bubble" id="intro-speech">Привет! Я Бемри! Вышла новая версия 2.0 для Android с авто-графикой и психикой, а на ПК ждёт полная v2.5! Впустишь меня?</div>
     <button class="btn btn-mint" id="agree-btn" style="width: 100%; font-size: 1.05rem; padding: 14px;">
-      Согласен
+      Согласен (Включить звук и зайти)
     </button>
   </div>
 </div>
@@ -270,35 +302,52 @@
 
 <div class="wrap">
   <header>
-    <div class="logo">BEMRI_CORE // v2.5</div>
+    <div class="logo">BEMRI_CORE // ARTEM BM</div>
     <div class="nav-actions">
-      <button class="btn btn-ghost" id="music-btn" style="padding: 8px 13px; font-size: 0.83rem;">МУЗЫКА: ВКЛ</button>
-      <a href="#updates" class="btn btn-ghost" style="padding: 8px 13px; font-size: 0.83rem;">Обновления</a>
-      <a href="#community" class="btn btn-ghost" style="padding: 8px 13px; font-size: 0.83rem;">Клан (BM)</a>
+      <button class="btn btn-ghost" id="music-btn" style="padding: 8px 12px; font-size: 0.82rem;">МУЗЫКА: ВКЛ</button>
+      <a href="#android" class="btn btn-ghost" style="padding: 8px 12px; font-size: 0.82rem;">Android 2.0</a>
+      <a href="#windows" class="btn btn-ghost" style="padding: 8px 12px; font-size: 0.82rem;">Windows 2.5</a>
+      <a href="#commands" class="btn btn-ghost" style="padding: 8px 12px; font-size: 0.82rem;">Команды</a>
+      <a href="#community" class="btn btn-ghost" style="padding: 8px 12px; font-size: 0.82rem;">Клан (BM)</a>
     </div>
   </header>
 
   <section class="hero">
     <div>
-      <div class="badge"><span class="pulse-dot"></span> WINDOWS v2.5 (ПОЛНАЯ) • ANDROID BETA 1.0</div>
-      <h1>Пиксельный ИИ-компаньон Бемри для ПК и смартфона!</h1>
+      <div class="badge"><span class="pulse-dot"></span> WINDOWS v2.5 • ANDROID v2.0 (НОВИНКА!)</div>
+      <h1>Живой пиксельный ИИ-компаньон Бемри для ПК и смартфона</h1>
       <p class="lead">
-        Скачай полную версию <b>BEMRI CORE v2.5</b> для Windows со всеми 30+ функциями, психикой и синтезатором речи, или протестируй первую мобильную сборку <b>Android Beta 1.0 (.APK)</b>!
+        Выбирай свою платформу и скачивай в один клик: <b>Windows v2.5</b> с собственным синтезатором голоса на C++ или супер-лёгкий <b>Android v2.0 (.APK)</b>, который сам подстраивает графику даже под самые слабые телефоны!
       </p>
-      <div class="hero-btns">
-        <a href="Bemri%202.5.zip" download="Bemri 2.5.zip" class="btn btn-primary" id="dl-win-btn">
-          Скачать для Windows v2.5 (.ZIP)
-        </a>
-        <a href="Bemri%20Beta%201.0.apk" download="Bemri Beta 1.0.apk" class="btn btn-mint" id="dl-apk-btn">
-          Скачать для Android Beta 1.0 (.APK)
-        </a>
+
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div>
+            <div class="dl-title">Windows ПК <span class="dl-tag">v2.5 FULL</span></div>
+            <p class="dl-desc" style="margin-top: 6px;">Полная версия: 30+ функций, свой голос C++, обучение словам, мини-игры и живая психика.</p>
+          </div>
+          <a href="Bemri%202.5.zip" download="Bemri 2.5.zip" class="btn btn-primary" id="dl-win-btn" style="width: 100%;">
+            Скачать для Windows (.ZIP)
+          </a>
+        </div>
+
+        <div class="dl-card android">
+          <div>
+            <div class="dl-title">Android Смартфон <span class="dl-tag">v2.0 NEW</span></div>
+            <p class="dl-desc" style="margin-top: 6px;">Супер-лёгкий APK (~30 КБ): авто-графика, психика, повтор фраз, разнообразная речь и вежливый выход.</p>
+          </div>
+          <a href="Bemri%202.0.apk" download="Bemri 2.0.apk" class="btn btn-mint" id="dl-apk-btn" style="width: 100%;">
+            Скачать для Android 2.0 (.APK)
+          </a>
+        </div>
       </div>
+
       <div class="stats-bar">
         <div class="stat-pill">Просмотров сайта: <strong id="view-count">...</strong></div>
-        <div class="stat-pill">Скачиваний Бемри: <strong id="dl-count">...</strong></div>
+        <div class="stat-pill">Всего скачиваний: <strong id="dl-count">...</strong></div>
       </div>
       <div class="defender-note">
-        Примечание: на Windows при первом запуске нажмите «Подробнее -> Выполнить в любом случае». Версия для Android (Beta 1.0) — ранняя тестовая сборка с базовыми функциями (психика и полный мозг появятся в следующих обновлениях!).
+        Подсказка по установке: на Windows нажмите «Подробнее -> Выполнить в любом случае». На Android разрешите установку из браузера («Всё равно установить»).
       </div>
     </div>
 
@@ -311,6 +360,37 @@
     </div>
   </section>
 
+  <h2 id="commands">Шпаргалка команд (нажми, чтобы скопировать)</h2>
+  <div class="cmd-box">
+    <p style="color: var(--muted); font-size: 0.92rem;">Кликни на любую команду ниже — она скопируется в буфер, и ты сможешь сразу вставить её в чат с Бемри:</p>
+    <div class="cmd-list">
+      <button class="cmd-chip" data-cmd="Привет">Привет</button>
+      <button class="cmd-chip" data-cmd="Как дела?">Как дела?</button>
+      <button class="cmd-chip" data-cmd="Повтори Я самый крутой робот!">Повтори Я самый крутой робот!</button>
+      <button class="cmd-chip" data-cmd="Покорми">Покорми</button>
+      <button class="cmd-chip" data-cmd="Камень ножницы бумага">Камень ножницы бумага</button>
+      <button class="cmd-chip" data-cmd="Угадай число">Угадай число</button>
+      <button class="cmd-chip" data-cmd="25 * 4 + 18">25 * 4 + 18</button>
+      <button class="cmd-chip" data-cmd="Что такое космос?">Что такое космос?</button>
+      <button class="cmd-chip" data-cmd="Выйди">Выйди (вежливое прощание)</button>
+    </div>
+  </div>
+  <h2 id="android">Что нового в Android v2.0 (.APK)</h2>
+  <div class="grid-3">
+    <div class="card">
+      <h3>1. Авто-графика для любых телефонов</h3>
+      <p>Бемри сам проверяет память и процессор смартфона при запуске и выбирает режим: <b>УЖАСНАЯ</b> (для самых слабых устройств), <b>ОБЫЧНАЯ</b>, <b>МЕГА</b> или <b>УЛЬТРА</b>. Можно переключать кнопкой сверху!</p>
+    </div>
+    <div class="card">
+      <h3>2. Живая психика прямо в кармане</h3>
+      <p>Шкалы <b>Доверия</b>, <b>Энергии</b> и <b>Сытости</b> в реальном времени: Бемри обижается на грубость, прощает после извинений, радуется поглаживаниям и стучит в стекло, если скучает.</p>
+    </div>
+    <div class="card">
+      <h3>3. Эхо-повтор, речь и вежливый выход</h3>
+      <p>Отвечает по-разному на «привет» и вопросы, повторяет любую твою фразу после слова <b>«повтори ...»</b>, ищет в энциклопедии, а по команде <b>«выйди»</b> тепло прощается и сам закрывает приложение!</p>
+    </div>
+  </div>
+
   <h2>Эмоции Бемри в реальном времени</h2>
   <div class="sticker-row">
     <div class="sticker-card"><canvas class="sticker-canvas" width="64" height="32" data-mood="happy"></canvas><div class="sticker-label">Радость / Мурр</div></div>
@@ -318,7 +398,8 @@
     <div class="sticker-card"><canvas class="sticker-canvas" width="64" height="32" data-mood="think"></canvas><div class="sticker-label">Задумчивость</div></div>
     <div class="sticker-card"><canvas class="sticker-canvas" width="64" height="32" data-mood="hype"></canvas><div class="sticker-label">Дай пять!</div></div>
   </div>
-  <h2 id="updates">Что нового добавлено в версии 2.5</h2>
+
+  <h2 id="windows">Особенности Windows-версии v2.5</h2>
   <div class="grid-3">
     <div class="card">
       <h3>1. Свой голос на чистом C++</h3>
@@ -329,20 +410,8 @@
       <p>Нечёткий поиск (расстояние Левенштейна) и автоисправление английской раскладки: Бемри поймёт даже <i>«ghbdtn»</i>, <i>«пакарми»</i> или <i>«извени»</i>.</p>
     </div>
     <div class="card">
-      <h3>3. 30+ новых функций мозга</h3>
-      <p>Решает примеры, корни, степени, проценты и факториалы; переводит градусы, км и ГБ; генерирует пароли, подсказывает время и ищет знания в интернете!</p>
-    </div>
-    <div class="card">
-      <h3>4. Живые касания и анимации</h3>
-      <p>Погладь по макушке — замурлычет; пощекочи щёчки — засмеётся; сделай двойной клик или тап — даст пять! А когда грустит — прижимается к стеклу и стучит ладошкой.</p>
-    </div>
-    <div class="card">
-      <h3>5. Мини-игры прямо в чате</h3>
-      <p>Сыграй с Бемри в «Камень, ножницы, бумага» (показывает жест рукой на OLED!), «Угадай число от 1 до 10», «Орёл или решка» или спроси «Магический шар».</p>
-    </div>
-    <div class="card">
-      <h3>6. Android Beta 1.0 (Ранняя версия)</h3>
-      <p>Первая тестовая версия для смартфонов (.APK): базовое общение, OLED-экран, жесты пальцем и голос. Модуль психики, память новых слов и все 30+ функций ПК ещё в разработке!</p>
+      <h3>3. 30+ умных функций и обучение</h3>
+      <p>Решает примеры, корни и проценты; переводит величины; генерирует пароли; запоминает новые факты от тебя и ищет знания в интернете!</p>
     </div>
   </div>
 
@@ -360,15 +429,15 @@
       <span class="tag">РАЗРАБОТЧИК В MAX</span>
       <h3 style="margin-bottom: 8px; color: #fff;">Напиши ARTEM BM в MAX</h3>
       <p style="color: var(--muted); font-size: 0.93rem; line-height: 1.55; margin-bottom: 14px;">
-        Нашёл баг в бета-версии, хочешь предложить новую анимацию или приобрести исходный код? Пиши автору в мессенджер MAX!
+        Нашёл баг, хочешь предложить новую анимацию или приобрести исходный код? Пиши автору в мессенджер MAX!
       </p>
       <button class="btn btn-primary" id="copy-max-btn">Скопировать ник: ARTEM BM</button>
     </div>
   </div>
 
   <footer>
-    <div>© 2026 <b>BEMRI CORE v2.5</b> & <b>Android Beta 1.0</b> • Разработчик: <b>ARTEM BM</b></div>
-    <div>Клан: <b>(BM)</b> • Windows & Android</div>
+    <div>© 2026 <b>BEMRI CORE</b> (Windows v2.5 & Android v2.0) • Разработчик: <b>ARTEM BM</b></div>
+    <div>Клан: <b>(BM)</b></div>
   </footer>
 </div>
 
@@ -410,58 +479,120 @@
   }
   animBg();
 
-  let audioCtx = null, musicEnabled = true, musicStarted = false, bgmTimer = null, stepIdx = 0;
+  let audioCtx = null, masterComp = null, musicEnabled = true, musicStarted = false, bgmTimer = null, stepIdx = 0;
 
   function initAudio() {
     try {
       if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterComp = audioCtx.createDynamicsCompressor();
+        masterComp.threshold.setValueAtTime(-16, audioCtx.currentTime);
+        masterComp.knee.setValueAtTime(18, audioCtx.currentTime);
+        masterComp.ratio.setValueAtTime(6, audioCtx.currentTime);
+        masterComp.attack.setValueAtTime(0.01, audioCtx.currentTime);
+        masterComp.release.setValueAtTime(0.2, audioCtx.currentTime);
+        masterComp.connect(audioCtx.destination);
       }
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
     } catch (e) {}
   }
 
-  function playTone(freq, dur, type, vol, delay) {
-    if (!audioCtx || !musicEnabled) return;
+  function playSynth(freq, dur, type, vol, delay, cutoff) {
+    if (!audioCtx || !masterComp || !musicEnabled) return;
+    try {
+      const now = audioCtx.currentTime + (delay || 0);
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol || 0.16, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      if (cutoff) {
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(cutoff, now);
+        osc.connect(filter);
+        filter.connect(gain);
+      } else {
+        osc.connect(gain);
+      }
+      gain.connect(masterComp);
+      osc.start(now);
+      osc.stop(now + dur + 0.04);
+    } catch (e) {}
+  }
+
+  function playKick(delay) {
+    if (!audioCtx || !masterComp || !musicEnabled) return;
     try {
       const now = audioCtx.currentTime + (delay || 0);
       const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-      osc.type = type || 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(vol || 0.04, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(now); osc.stop(now + dur + 0.03);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(135, now);
+      osc.frequency.exponentialRampToValueAtTime(38, now + 0.16);
+      gain.gain.setValueAtTime(0.26, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      osc.connect(gain); gain.connect(masterComp);
+      osc.start(now); osc.stop(now + 0.19);
     } catch (e) {}
   }
   function startBackgroundMusic() {
     if (bgmTimer) return;
-    const melody = [
-      220.00, 261.63, 329.63, 392.00, 329.63, 261.63,
-      174.61, 220.00, 261.63, 349.23, 261.63, 220.00,
-      261.63, 329.63, 392.00, 523.25, 392.00, 329.63,
-      196.00, 246.94, 293.66, 392.00, 293.66, 246.94
+    const lead64 = [
+      329.63, 0,      392.00, 493.88, 659.25, 0,      587.33, 493.88,
+      392.00, 0,      440.00, 493.88, 523.25, 493.88, 440.00, 392.00,
+      349.23, 0,      440.00, 523.25, 698.46, 0,      659.25, 523.25,
+      440.00, 0,      392.00, 440.00, 493.88, 0,      392.00, 329.63,
+      261.63, 329.63, 392.00, 523.25, 659.25, 523.25, 392.00, 329.63,
+      293.66, 349.23, 440.00, 587.33, 698.46, 587.33, 440.00, 349.23,
+      392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 392.00,
+      493.88, 0,      587.33, 659.25, 783.99, 0,      659.25, 493.88
     ];
+    const bass8 = [82.41, 82.41, 65.41, 65.41, 87.31, 87.31, 98.00, 110.00];
+
     bgmTimer = setInterval(() => {
       if (!musicEnabled || !musicStarted) return;
-      const note = melody[stepIdx % melody.length];
-      playTone(note, 0.75, 'sine', 0.03, 0);
-      if (stepIdx % 6 === 0) playTone(note * 0.5, 2.2, 'triangle', 0.022, 0);
+      const s = stepIdx % 64;
+      const note = lead64[s];
+      if (note > 0) {
+        playSynth(note, 0.52, 'triangle', 0.16, 0, 2400);
+        playSynth(note * 1.5, 0.42, 'sine', 0.05, 0.06, 3000);
+      }
+      if (s % 2 === 0) {
+        const b = bass8[Math.floor(s / 8) % bass8.length];
+        playSynth(b, 0.38, 'sawtooth', 0.13, 0, 420);
+      }
+      if (s % 4 === 0) playKick(0);
+      if (s % 4 === 2) playSynth(6500, 0.05, 'square', 0.035, 0, 8000);
+      if (s % 8 === 0) {
+        const pad = bass8[Math.floor(s / 8) % bass8.length] * 4;
+        playSynth(pad, 1.9, 'sine', 0.08, 0, 1200);
+        playSynth(pad * 1.25, 1.9, 'sine', 0.06, 0, 1200);
+      }
       stepIdx++;
-    }, 420);
+    }, 240);
   }
 
   function playCrispStartSound() {
     initAudio();
-    const notes = [523.25, 659.25, 783.99, 1046.50];
+    const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
     for (let i = 0; i < notes.length; i++) {
-      playTone(notes[i], 0.45, 'triangle', 0.07, i * 0.05);
+      playSynth(notes[i], 0.55, 'triangle', 0.22, i * 0.06, 3600);
     }
   }
 
-  function playClickSound() { playTone(880, 0.1, 'triangle', 0.05, 0); }
-  function playVoiceBlip()  { playTone(400 + Math.random() * 140, 0.04, 'triangle', 0.018, 0); }
+  function playClickSound() {
+    initAudio();
+    playSynth(920, 0.12, 'triangle', 0.2, 0, 4000);
+    playSynth(1380, 0.14, 'sine', 0.14, 0.03, 4500);
+  }
+
+  function playVoiceBlip() {
+    playSynth(440 + Math.random() * 190, 0.055, 'triangle', 0.12, 0, 2800);
+  }
 
   function drawBemriMini(ctx, w, h, tick, mood) {
     if (!ctx) return;
@@ -482,7 +613,6 @@
     else { circ(cx + 4, cy - 2, 2, '#ffffff'); p(cx + 4, cy - 2, col); }
     for (let dx = -3; dx <= 3; dx++) p(cx + dx, cy + 5 - (mood === 'think' ? 0 : Math.floor((dx * dx) / 6)), col);
   }
-
   document.querySelectorAll('.sticker-canvas').forEach((cv, idx) => {
     const sctx = cv.getContext('2d'), mood = cv.dataset.mood || 'happy';
     let stTick = idx * 15;
@@ -494,7 +624,7 @@
   drawBemriMini(introCtx, 64, 32, 0, 'hype');
   const introTimer = setInterval(() => { introTick++; drawBemriMini(introCtx, 64, 32, introTick, 'hype'); }, 45);
 
-  const introMsg = "Привет! Я Бемри v2.5! Полная версия доступна на Windows, а для телефона вышла ранняя мобильная Beta 1.0 (.APK)! Впустишь меня?";
+  const introMsg = "Привет! Я Бемри! Вышла новая версия 2.0 для Android с авто-графикой и психикой, а на ПК ждёт полная v2.5! Впустишь меня?";
   const introEl = document.getElementById('intro-speech');
   let iPos = 0;
   introEl.textContent = '';
@@ -509,16 +639,16 @@
     startBackgroundMusic();
     document.getElementById('intro-overlay').classList.add('closed');
     clearInterval(introTimer);
-    setTimeout(() => bemriSay("Ура! Качай полную версию для Windows или тестируй Android Beta 1.0!"), 450);
+    setTimeout(() => bemriSay("Ура! Слышишь крутой киберпанк-трек? Качай версию для ПК или Android 2.0!"), 450);
   });
 
   const bemriPhrases = [
-    "Полная версия v2.5 с психикой, памятью и синтезатором C++ уже доступна на Windows!",
-    "Для смартфона вышла ранняя Android Beta 1.0 (.APK) — скоро добавим туда все функции с ПК!",
+    "В Android 2.0 я сам определяю мощность телефона и ставлю графику от Ужасной до Ультра!",
+    "Напиши мне «повтори ...» в Android 2.0 — и я повторю любую твою фразу своим голосом!",
+    "Если напишешь «выйди» или «пока» — я вежливо попрощаюсь и сам выключусь!",
     "Вступай в наш клан (BM) — там собираются самые крутые ребята!",
-    "Я умею решать примеры, корни, проценты и искать знания в интернете!",
-    "Погладь меня по макушке — я замурлычу от счастья!",
-    "Если напишешь мне «пока» один раз — я прижмусь к экрану и постучу ладошкой!"
+    "На Windows v2.5 у меня свой собственный синтезатор речи на C++ и 30+ функций!",
+    "Погладь меня по макушке — я замурлычу от счастья!"
   ];
   let lastPhraseIdx = -1, typeTimer = null, speakMouthTimer = 0;
 
@@ -539,22 +669,31 @@
   }
 
   setInterval(() => { if (speakMouthTimer === 0) bemriSay(); }, 9500);
-  document.getElementById('next-phrase-btn').addEventListener('click', () => { initAudio(); playClickSound(); bemriSay(); });
+  document.getElementById('next-phrase-btn').addEventListener('click', () => { playClickSound(); bemriSay(); });
 
   document.getElementById('music-btn').addEventListener('click', () => {
     initAudio();
     musicStarted = true;
     startBackgroundMusic();
     musicEnabled = !musicEnabled;
+    if (musicEnabled) playClickSound();
     document.getElementById('music-btn').textContent = musicEnabled ? 'МУЗЫКА: ВКЛ' : 'МУЗЫКА: ВЫКЛ';
   });
 
   function safeCopy(text, btn, oldLabel, sayText) {
+    playClickSound();
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => {});
     btn.textContent = 'Скопировано: ' + text;
     bemriSay(sayText);
-    setTimeout(() => { btn.textContent = oldLabel; }, 2500);
+    setTimeout(() => { btn.textContent = oldLabel; }, 2200);
   }
+
+  document.querySelectorAll('.cmd-chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      const cmd = this.dataset.cmd;
+      safeCopy(cmd, this, cmd, "Команда «" + cmd + "» скопирована! Вставь её мне в чат!");
+    });
+  });
 
   document.getElementById('copy-clan-btn').addEventListener('click', function() {
     safeCopy('(BM)', this, 'Скопировать клан: (BM)', "Отлично! Ждём тебя в клане (BM)!");
@@ -569,7 +708,7 @@
   window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
   oled.addEventListener('mouseenter', () => hoverFace = true);
   oled.addEventListener('mouseleave', () => hoverFace = false);
-  oled.addEventListener('click', () => { initAudio(); playClickSound(); bemriSay(); });
+  oled.addEventListener('click', () => { playClickSound(); bemriSay(); });
 
   function animMainOled() {
     tick++; if (speakMouthTimer > 0) speakMouthTimer--;
@@ -597,7 +736,7 @@
 
   const NS = 'artem777gulaev_bemri_v2';
   function trackDownload() {
-    initAudio(); playClickSound();
+    playClickSound();
     fetch('https://counterapi.dev' + NS + '/downloads/up').then(r => r.json()).then(d => {
       if (d && d.count) document.getElementById('dl-count').textContent = d.count;
     }).catch(() => {});
